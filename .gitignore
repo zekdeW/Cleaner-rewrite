@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# 构建产物（build.sh 会重新生成）
+Cleaner.app/
+Cleaner.icns
+Cleaner.iconset/
