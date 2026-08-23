@@ -73,3 +73,7 @@ Cleaner-rewrite/
 ├── make_icon.py       # 图标生成（Pillow）
 └── .gitignore
 ```
+
+## 📄 许可
+
+[MIT](LICENSE)
