@@ -7,7 +7,7 @@ Cleaner 是一个纯本地的 macOS 小工具：一键进入全屏黑屏「清�
 
 ## 常用命令
 - **构建并打包 app**：`./build.sh`
-  用 `swiftc -O` 编译 `Cleaner.swift` → `Cleaner.app/Contents/MacOS/Cleaner`，拷贝 Info.plist，调用 `make_icon.py`（依赖 Pillow）加 `iconutil` 生成图标，最后 ad-hoc 签名并 `xattr -d` 移除隔离属性。
+  用 `swiftc -O` 编译 `Cleaner.swift` → `Cleaner.app/Contents/MacOS/Cleaner`，拷贝 Info.plist，拷贝仓库内置 `Cleaner.icns`（源文件 `assets/icon_master_1024.png`，不再用 Python 生成），最后 ad-hoc 签名并 `xattr -d` 移除隔离属性。
 - **仅做类型检查（不改文件）**：`swiftc -typecheck Cleaner.swift`
 - **运行**：双击 `Cleaner.app`（首次会在「系统设置 ▸ 隐私与安全性 ▸ 辅助功能」请求授权）。
 - **重新签名**（改动后系统可能拦截）：`codesign --force --deep --sign - Cleaner.app`

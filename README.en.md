@@ -30,7 +30,7 @@ No Xcode project needed — just the command-line tools:
 ./build.sh
 ```
 
-The script compiles with `swiftc -O`, copies `Info.plist`, generates the icon with Python (requires Pillow), then ad-hoc signs the app and removes the quarantine attribute.
+The script compiles with `swiftc -O`, copies `Info.plist`, copies the bundled `Cleaner.icns` icon, then ad-hoc signs the app and removes the quarantine attribute.
 
 Other handy commands:
 
@@ -42,7 +42,7 @@ swiftc -typecheck Cleaner.swift
 codesign --force --deep --sign - Cleaner.app
 ```
 
-Requirements: macOS 10.15+, Xcode Command Line Tools, Python 3 + Pillow + numpy (icon generation only), `iconutil` (ships with macOS).
+Requirements: macOS 10.15+ and Xcode Command Line Tools (the icon is bundled — no Python/Pillow needed).
 
 ## 🚀 Usage
 
@@ -67,10 +67,13 @@ Everything lives in a single file, `Cleaner.swift`, using only Cocoa + Applicati
 
 ```
 Cleaner-rewrite/
-├── Cleaner.swift      # All logic (~320 lines)
-├── Info.plist         # Hand-written bundle config
-├── build.sh           # One-shot build script
-├── make_icon.py       # Icon generation (Pillow)
+├── Cleaner.swift             # All logic (~320 lines)
+├── Info.plist                # Hand-written bundle config
+├── build.sh                  # One-shot build script
+├── Cleaner.icns              # App icon (used directly by the build)
+├── assets/
+│   └── icon_master_1024.png  # 1024px icon master (transparent corners)
+├── make_icon.py              # Legacy placeholder-icon generator (deprecated)
 └── .gitignore
 ```
 

@@ -17,9 +17,8 @@ echo "==> 拷贝 Info.plist"
 mkdir -p "$CONTENTS_DIR"
 cp Info.plist "$CONTENTS_DIR/Info.plist"
 
-echo "==> 生成图标"
-python3 make_icon.py
-iconutil -c icns Cleaner.iconset
+echo "==> 拷贝图标（仓库内置 Cleaner.icns，源文件见 assets/icon_master_1024.png）"
+[ -f Cleaner.icns ] || { echo "    错误：缺少 Cleaner.icns"; exit 1; }
 mkdir -p "$CONTENTS_DIR/Resources"
 cp Cleaner.icns "$CONTENTS_DIR/Resources/Cleaner.icns"
 

@@ -30,7 +30,7 @@ Cleaner 是一个纯本地的 macOS 小工具：双击打开，所有屏幕立�
 ./build.sh
 ```
 
-脚本会自动完成：`swiftc -O` 编译 → 拷贝 `Info.plist` → Python 生成图标（依赖 Pillow）→ ad-hoc 签名并移除隔离属性。
+脚本会自动完成：`swiftc -O` 编译 → 拷贝 `Info.plist` → 拷贝仓库内置的 `Cleaner.icns` 图标 → ad-hoc 签名并移除隔离属性。
 
 其他常用操作：
 
@@ -42,7 +42,7 @@ swiftc -typecheck Cleaner.swift
 codesign --force --deep --sign - Cleaner.app
 ```
 
-依赖：macOS 10.15+、Xcode Command Line Tools、Python3 + Pillow + numpy（仅图标生成需要）、`iconutil`（系统自带）。
+依赖：macOS 10.15+、Xcode Command Line Tools（图标已内置，无需 Python/Pillow）。
 
 ## 🚀 使用
 
@@ -67,10 +67,13 @@ codesign --force --deep --sign - Cleaner.app
 
 ```
 Cleaner-rewrite/
-├── Cleaner.swift      # 全部逻辑（约 320 行）
-├── Info.plist         # 手写 bundle 配置
-├── build.sh           # 一键构建脚本
-├── make_icon.py       # 图标生成（Pillow）
+├── Cleaner.swift             # 全部逻辑（约 320 行）
+├── Info.plist                # 手写 bundle 配置
+├── build.sh                  # 一键构建脚本
+├── Cleaner.icns              # 应用图标（构建时直接使用）
+├── assets/
+│   └── icon_master_1024.png  # 图标 1024 母版（四角透明）
+├── make_icon.py              # 旧版占位图标生成脚本（已弃用，仅留档）
 └── .gitignore
 ```
 
