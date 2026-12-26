@@ -23,10 +23,8 @@
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
     <key>LSMinimumSystemVersion</key>
-    <string>10.15</string>
+    <string>11.0</string>
     <key>NSHighResolutionCapable</key>
     <true/>
-    <key>NSAppleEventsUsageDescription</key>
-    <string>Cleaner 需要辅助功能权限，以便在清洁屏幕 / 键盘时屏蔽键盘输入。</string>
 </dict>
 </plist>
